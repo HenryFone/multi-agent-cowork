@@ -78,6 +78,22 @@ $env:CODEBUDDY_CLI = "C:\path\to\codebuddy"
 4. 任何密钥、token、密码一律不写入本目录。
 5. 产出文件名与任务卡保持一致，便于核对。
 
+## 离线评审回放示例 / Offline Review Replay Example
+
+`examples/review-replay/index.html` 是一个完全离线的中文单页演示，可直接双击在浏览器中打开，不读取任何真实对话记录。页面使用固定虚构事件演示“送交审核 → 暂无回音 → 提出异议 → 等你决定”的状态流转，并支持向前回退步骤。HTML 注释中已保留交互参考出处。
+
+`examples/review-replay/index.html` is a fully offline Chinese single-page demo that opens directly via double-click without reading real conversations. It steps through fixed fictional events ("submitted for review → no response yet → objection raised → waiting for your decision") with backward navigation, and keeps the interaction reference note in HTML comments.
+
+运行测试 / Run tests:
+
+```bash
+node --test examples/review-replay/replay.test.mjs
+```
+
+该命令会执行 4 项测试，用于校验步骤切换与回退状态。
+
+This runs 4 tests covering step transitions and state rollback.
+
 ## License
 
 MIT
